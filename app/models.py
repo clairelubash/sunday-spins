@@ -1,0 +1,69 @@
+
+from datetime import datetime, timezone
+
+from sqlalchemy import (
+    String,
+    Integer,
+    DateTime,
+)
+
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.database import Base
+
+
+class CollectionItem(Base):
+
+    __tablename__ = "collection_items"
+
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True
+    )
+
+    discogs_release_id: Mapped[int] = mapped_column(
+        Integer,
+        unique=True,
+        nullable=False,
+        index=True
+    )
+
+    title: Mapped[str] = mapped_column(
+        String(255),
+        nullable=False
+    )
+
+    artist: Mapped[str] = mapped_column(
+        String(255),
+        nullable=False
+    )
+
+    year: Mapped[int | None] = mapped_column(
+        Integer,
+        nullable=True
+    )
+
+    label: Mapped[str | None] = mapped_column(
+        String(255),
+        nullable=True
+    )
+
+    catalog_number: Mapped[str | None] = mapped_column(
+        String(100),
+        nullable=True
+    )
+
+    country: Mapped[str | None] = mapped_column(
+        String(100),
+        nullable=True
+    )
+
+    format: Mapped[str | None] = mapped_column(
+        String(100),
+        nullable=True
+    )
+
+    date_added: Mapped[datetime] = mapped_column(
+        DateTime,
+        default=lambda: datetime.now(timezone.utc)
+    )
