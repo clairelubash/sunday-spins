@@ -2,7 +2,7 @@ fastapi
 uvicorn[standard]
 sqlalchemy
 requests
-python-dotenv
+pydantic-settings
 pydantic
 pytest
 httpx

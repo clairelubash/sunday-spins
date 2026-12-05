@@ -1,29 +1,23 @@
-import os
 import requests
-from dotenv import load_dotenv
 
-load_dotenv()
-
-# Discogs API configuration
-CONSUMER_KEY = os.getenv("DISCOGS_CONSUMER_KEY")
-CONSUMER_SECRET = os.getenv("DISCOGS_CONSUMER_SECRET")
-
-BASE_URL = "https://api.discogs.com"
+from app.settings import settings
 
 
 class DiscogsService:
+
     def __init__(self):
         self.session = requests.Session()
         self.session.headers.update({
             "User-Agent": "Sunday Spins/1.0"
         })
         self.auth_params = {
-            "key": CONSUMER_KEY,
-            "secret": CONSUMER_SECRET
+            "key": settings.discogs_consumer_key.get_secret_value(),
+            "secret": settings.discogs_consumer_secret.get_secret_value()
         }
+        self.base_url = settings.base_url
 
     def search_releases(self, query: str, page=1):
-        url = f"{BASE_URL}/database/search"
+        url = f"{self.base_url}/database/search"
         params = {
             **self.auth_params,
             "q": query,
@@ -41,7 +35,7 @@ class DiscogsService:
         return response.json()
 
     def get_release(self, release_id: int):
-        url = f"{BASE_URL}/releases/{release_id}"
+        url = f"{self.base_url}/releases/{release_id}"
         response = self.session.get(
             url, 
             params=self.auth_params,

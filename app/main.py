@@ -2,13 +2,12 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 
-from app.api import collection, discogs
+from app.api import collection, discogs, wishlist
 from app.database import initialize_database
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup event
     initialize_database()
     yield
 
@@ -26,11 +25,11 @@ app = FastAPI(
 
 app.include_router(discogs.router)
 app.include_router(collection.router)
+app.include_router(wishlist.router) 
 
 
 @app.get("/")
 def root():
-
     return {
         "message": "Sunday Spins API is running."
     }
