@@ -1,4 +1,5 @@
 import requests
+from datetime import datetime
 
 from app.settings import settings
 
@@ -17,6 +18,9 @@ class DiscogsService:
         self.base_url = settings.base_url
 
     def search_releases(self, query: str, page=1):
+        """
+        Search Discogs for vinyl releases based on a query string.
+        """
         url = f"{self.base_url}/database/search"
         params = {
             **self.auth_params,
@@ -34,7 +38,54 @@ class DiscogsService:
         response.raise_for_status()
         return response.json()
 
+    def get_top_releases(self, page=1):
+        """
+        Get the top 10 unique vinyl releases for the current year from Discogs.
+        """
+        url = f"{self.base_url}/database/search"
+        params = {
+            **self.auth_params,
+            "type": "release",
+            "format": "vinyl",
+            "year": datetime.now().year,
+            "sort": "hot",
+            "sort_order": "asc",
+            "page": page,
+            "per_page": 50
+        }
+
+        unique_releases = []
+        seen_titles = set()
+
+        while len(unique_releases) < 10:
+            response = self.session.get(url, params=params, timeout=15)
+            response.raise_for_status()
+            data = response.json()
+
+            for release in data.get("results", []):
+                title = release.get("title", "").strip().lower()
+
+                if title and title not in seen_titles:
+                    seen_titles.add(title)
+                    unique_releases.append(release)
+
+                if len(unique_releases) == 10:
+                    break
+
+            if not data.get("results"):
+                break
+
+            params["page"] += 1
+
+        data["results"] = unique_releases
+        data["pagination"]["items"] = len(unique_releases)
+
+        return data
+
     def get_release(self, release_id: int):
+        """
+        Retrieve complete release details from Discogs by release ID.
+        """
         url = f"{self.base_url}/releases/{release_id}"
         response = self.session.get(
             url, 
@@ -46,6 +97,9 @@ class DiscogsService:
 
     @staticmethod
     def normalize_release(data: dict) -> dict: 
+        """
+        Normalize release data for consistent representation.
+        """
         artists = data.get("artists", [])
 
         artist_name = ", ".join(
