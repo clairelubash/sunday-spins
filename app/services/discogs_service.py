@@ -1,6 +1,7 @@
 import requests
 from datetime import datetime
 
+from app.utils import normalize_artist_name
 from app.settings import settings
 
 
@@ -36,7 +37,20 @@ class DiscogsService:
             timeout=15
         )
         response.raise_for_status()
-        return response.json()
+        return self._normalize_search_results(response.json())
+
+    @staticmethod
+    def _normalize_search_results(data: dict) -> dict:
+        for result in data.get("results", []):
+            title = result.get("title", "")
+            if not isinstance(title, str):
+                continue
+            artist, separator, release_title = title.partition(" - ")
+            if separator:
+                result["title"] = (
+                    f"{normalize_artist_name(artist)} - {release_title}"
+                )
+        return data
 
     def get_top_releases(self, page=1):
         """
@@ -80,7 +94,7 @@ class DiscogsService:
         data["results"] = unique_releases
         data["pagination"]["items"] = len(unique_releases)
 
-        return data
+        return self._normalize_search_results(data)
 
     def get_release(self, release_id: int):
         """
@@ -93,17 +107,22 @@ class DiscogsService:
             timeout=15
         )
         response.raise_for_status()
-        return response.json()
+        data = response.json()
+        for artist in data.get("artists") or []:
+            name = artist.get("name")
+            if isinstance(name, str):
+                artist["name"] = normalize_artist_name(name)
+        return data
 
     @staticmethod
     def normalize_release(data: dict) -> dict: 
         """
         Normalize release data for consistent representation.
         """
-        artists = data.get("artists", [])
+        artists = data.get("artists") or []
 
         artist_name = ", ".join(
-            artist.get("name", "")
+            normalize_artist_name(artist.get("name", ""))
             for artist in artists
             if artist.get("name")
         )
@@ -177,6 +196,7 @@ class DiscogsService:
             "catalog_number": catalog_numbers or None,
             "country": data.get("country"),
             "format": ", ".join(format_names) or None,
-            "cover_image": cover_image or None
+            "cover_image": cover_image or None,
+            "genres": data.get("genres") or []
         }
 

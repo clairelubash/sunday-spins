@@ -5,6 +5,7 @@ from sqlalchemy import (
     String,
     Integer,
     DateTime,
+    JSON,
 )
 
 from sqlalchemy.orm import Mapped, mapped_column
@@ -68,6 +69,12 @@ class CollectionItem(Base):
         nullable=True
     )
 
+    genres: Mapped[list[str]] = mapped_column(
+        JSON,
+        nullable=False,
+        default=list
+    )
+
     date_added: Mapped[datetime] = mapped_column(
         DateTime,
         default=lambda: datetime.now(timezone.utc)
@@ -128,6 +135,12 @@ class WishlistItem(Base):
     cover_image: Mapped[str | None] = mapped_column(
         String(255),
         nullable=True
+    )
+
+    genres: Mapped[list[str]] = mapped_column(
+        JSON,
+        nullable=False,
+        default=list
     )
 
     date_added: Mapped[datetime] = mapped_column(

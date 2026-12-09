@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import PageHeader from "../../components/PageHeader";
 import RecordGrid from "../../components/RecordGrid";
 import RecordSort from "../../components/RecordSort";
-import SearchBox from "../../components/SearchBox";
+import CollectionStats from "./CollectionStats";
 import { useCollection, useRemoveFromCollection } from "./hooks";
 
 export default function CollectionPage() {
@@ -17,6 +17,7 @@ export default function CollectionPage() {
       <PageHeader title="My Collection">
         <RecordSort value={sortBy} onChange={setSortBy} />
       </PageHeader>
+      {!q && <CollectionStats />}
       <RecordGrid
         query={query}
         emptyMessage={q ? `No records match “${q}”.` : "Your collection is empty. Use Search for Records to add one."}

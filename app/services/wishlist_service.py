@@ -101,7 +101,8 @@ class WishlistService:
                     catalog_number=wishlist_item.catalog_number,
                     country=wishlist_item.country,
                     format=wishlist_item.format,
-                    cover_image=wishlist_item.cover_image
+                    cover_image=wishlist_item.cover_image,
+                    genres=wishlist_item.genres
                 )
 
                 session.add(collection_item)

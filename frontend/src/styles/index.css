@@ -102,3 +102,16 @@ main.container { flex: 1; display: flex; flex-direction: column; }
 .tracklist span:first-child, .tracklist span:last-child { color: var(--ink-soft); }
 @media (max-width: 40rem) { .release { grid-template-columns: 1fr; } }
 @media (max-width: 30rem) { .add-to-lists { grid-template-columns: 1fr; } }
+
+/* ---- Collection stats ---- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; margin: 0 0 2rem; }
+.stat { margin: 0; padding: 1rem 1.25rem; background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+.stat--wide { grid-column: span 2; }
+.stat dt { color: var(--ink-soft); font-size: 0.875rem; }
+.stat--primary dt { color: rgb(255 255 255 / 0.75); }
+.stat dd { margin: 0.25rem 0 0; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.stat small { display: block; font-size: 0.875rem; font-weight: 400; letter-spacing: 0; color: var(--ink-soft); }
+.chips { list-style: none; margin: 0.6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chips li { padding: 0.25rem 0.75rem; font-size: 0.95rem; font-weight: 500; letter-spacing: 0; color: var(--ink); background: rgb(1 93 71 / 0.1); border-radius: 999px; }
+.chips span { margin-left: 0.25rem; opacity: 0.7; }
+@media (max-width: 40rem) { .stat--wide { grid-column: auto; } }
