@@ -21,6 +21,7 @@ class CollectionItemResponse(BaseModel):
     catalog_number: str | None
     country: str | None
     format: str | None
+    cover_image: str | None = None
     date_added: datetime
 
     model_config = ConfigDict(from_attributes=True)

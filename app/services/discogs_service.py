@@ -142,6 +142,32 @@ class DiscogsService:
             except (ValueError, TypeError):
                 year = None
 
+        images = data.get("images") or []
+        cover = next(
+            (
+                image
+                for image in images
+                if image.get("type") == "primary"
+                and (image.get("uri") or image.get("uri150"))
+            ),
+            None
+        )
+        if cover is None:
+            cover = next(
+                (
+                    image
+                    for image in images
+                    if image.get("uri") or image.get("uri150")
+                ),
+                None
+            )
+
+        cover_image = (
+            (cover.get("uri") or cover.get("uri150"))
+            if cover
+            else data.get("cover_image")
+        )
+
         return {
             "discogs_release_id": data["id"],
             "title": data["title"],
@@ -150,6 +176,7 @@ class DiscogsService:
             "label": label_name or None,
             "catalog_number": catalog_numbers or None,
             "country": data.get("country"),
-            "format": ", ".join(format_names) or None
+            "format": ", ".join(format_names) or None,
+            "cover_image": cover_image or None
         }
 

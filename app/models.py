@@ -63,6 +63,11 @@ class CollectionItem(Base):
         nullable=True
     )
 
+    cover_image: Mapped[str | None] = mapped_column(
+        String(255),
+        nullable=True
+    )
+
     date_added: Mapped[datetime] = mapped_column(
         DateTime,
         default=lambda: datetime.now(timezone.utc)
@@ -117,6 +122,11 @@ class WishlistItem(Base):
 
     format: Mapped[str | None] = mapped_column(
         String(100),
+        nullable=True
+    )
+
+    cover_image: Mapped[str | None] = mapped_column(
+        String(255),
         nullable=True
     )
 
