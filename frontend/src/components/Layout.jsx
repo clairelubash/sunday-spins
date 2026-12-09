@@ -1,7 +1,7 @@
 import { NavLink, Outlet } from "react-router-dom";
 
 const NAV = [
-  { to: "/collection", label: "Collection" },
+  { to: "/collection", label: "My Collection" },
   { to: "/wishlist", label: "Wishlist" },
   { to: "/search", label: "Search for Records" },
 ];

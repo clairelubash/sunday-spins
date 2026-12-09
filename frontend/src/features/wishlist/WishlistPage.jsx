@@ -29,7 +29,7 @@ export default function WishlistPage() {
               >
                 Details
               </Link>
-              <button className="btn btn--quiet" onClick={() => remove.mutate(record.id)}>Remove</button>
+              <button className="btn btn--quiet btn--remove" onClick={() => remove.mutate(record.id)}>Remove</button>
             </div>
             <button
               className="btn wishlist__move"

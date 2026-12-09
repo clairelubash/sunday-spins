@@ -33,14 +33,15 @@ export default function SearchPage() {
   }, [setSearchParams]);
 
   return (
-    <>
-      <PageHeader title="Search for Records">
+    <section className="search-page">
+      <PageHeader title="Search for Records" />
+      <div className="search-page__form">
         <SearchBox
           label="Search Discogs"
-          placeholder="Album or artist"
+          placeholder="Search album or artist..."
           persistKey={DISCOGS_SEARCH_STORAGE_KEY}
         />
-      </PageHeader>
+      </div>
       {q ? (
         <RecordGrid
           query={query}
@@ -60,6 +61,6 @@ export default function SearchPage() {
         <p className="status"></p>
       )
       }
-    </>
+    </section>
   );
 }

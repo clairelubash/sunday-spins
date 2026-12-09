@@ -14,7 +14,7 @@ export default function CollectionPage() {
 
   return (
     <>
-      <PageHeader title="Collection">
+      <PageHeader title="My Collection">
         <RecordSort value={sortBy} onChange={setSortBy} />
       </PageHeader>
       <RecordGrid
@@ -29,7 +29,7 @@ export default function CollectionPage() {
             >
               Details
             </Link>
-            <button className="btn btn--quiet" onClick={() => remove.mutate(record.id)}>Remove</button>
+            <button className="btn btn--quiet btn--remove" onClick={() => remove.mutate(record.id)}>Remove</button>
           </>
         )}
       />

@@ -43,6 +43,16 @@ uvicorn app.main:app --reload
 
 Interactive API documentation is available at http://127.0.0.1:8000/docs.
 
+6. Start the UI in a separate terminal
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+Open the UI at http://localhost:5173.
+
 ## API Endpoints
 
 | Endpoint                             | Description |
@@ -54,5 +64,9 @@ Interactive API documentation is available at http://127.0.0.1:8000/docs.
 | `GET /collection/{item_id}`          | Retrieve a collection item         |
 | `POST /collection/`                  | Add a release to the collection    |
 | `DELETE /collection/{item_id}`       | Remove an item from the collection | 
+| `GET /wishlist/`                     | Retrieve the wishlist              |
+| `POST /wishlist/`                    | Add a release to the wishlist      |
+| `DELETE /wishlist/{item_id}`          | Remove an item from the wishlist   |
+| `POST /wishlist/{item_id}/move-to-collection` | Move a wishlist item to the collection |
 
 
