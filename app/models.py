@@ -1,10 +1,11 @@
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 from sqlalchemy import (
     String,
     Integer,
     DateTime,
+    Date,
     JSON,
 )
 
@@ -144,6 +145,28 @@ class WishlistItem(Base):
     )
 
     date_added: Mapped[datetime] = mapped_column(
+        DateTime,
+        default=lambda: datetime.now(timezone.utc)
+    )
+
+
+class SpinHistory(Base):
+
+    __tablename__ = "spin_history"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+
+    discogs_release_id: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+        index=True
+    )
+
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    artist: Mapped[str] = mapped_column(String(255), nullable=False)
+    cover_image: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    spin_date: Mapped[date] = mapped_column(Date, nullable=False, index=True)
+    created_at: Mapped[datetime] = mapped_column(
         DateTime,
         default=lambda: datetime.now(timezone.utc)
     )

@@ -100,6 +100,40 @@ main.container { flex: 1; display: flex; flex-direction: column; }
 .tracklist li { display: grid; grid-template-columns: 3rem 1fr auto; gap: 0.5rem; padding-block: 0.75rem; border-bottom: 1px solid var(--line); }
 .tracklist li:last-child { border-bottom: 0; }
 .tracklist span:first-child, .tracklist span:last-child { color: var(--ink-soft); }
+
+/* ---- My Spins ---- */
+.spins-page { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr); gap: 1.25rem; padding-bottom: 3rem; }
+.spins-section { min-width: 0; padding: 1.25rem; background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+.spins-section__header { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.spins-section__header h2 { font-size: 1.5rem; }
+.spins-section__header time, .spins-section__caption { color: var(--ink-soft); font-size: 0.875rem; }
+.eyebrow { margin: 0 0 0.25rem; color: var(--green); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.today-spin { max-width: 16rem; margin-bottom: 1.5rem; }
+.spin-picker { padding-top: 1rem; border-top: 1px solid var(--line); }
+.spin-picker__controls { display: flex; align-items: end; gap: 0.75rem; margin-bottom: 1rem; }
+.spin-picker__search { display: grid; flex: 1; gap: 0.35rem; color: var(--ink-soft); font-size: 0.875rem; }
+.spin-picker__search input { width: 100%; min-width: 0; padding: 0.55rem 0.9rem; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
+.spin-picker__results { display: grid; max-height: 18rem; overflow: auto; margin: 0; padding: 0; list-style: none; }
+.spin-picker__results li + li { border-top: 1px solid var(--line); }
+.spin-picker__record { display: flex; align-items: center; gap: 0.75rem; width: 100%; padding: 0.6rem; color: var(--ink); text-align: left; background: transparent; border: 0; border-radius: var(--radius-md); cursor: pointer; }
+.spin-picker__record:hover, .spin-picker__record.selected { background: rgb(1 93 71 / 0.08); }
+.spin-picker__record img, .spin-picker__blank { flex: 0 0 2.75rem; width: 2.75rem; height: 2.75rem; object-fit: cover; border-radius: 0.35rem; background: rgb(0 0 0 / 0.06); }
+.spin-picker__record > span:last-child { display: grid; min-width: 0; }
+.spin-picker__record strong, .spin-picker__record > span:last-child > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spin-picker__record > span:last-child > span { color: var(--ink-soft); font-size: 0.875rem; }
+.spin-picker__confirm { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.spin-picker__confirm > span { color: var(--ink-soft); }
+.spin-picker__confirm strong { color: var(--ink); }
+.top-spins { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.top-spins__item { display: flex; align-items: center; gap: 0.75rem; min-width: 0; padding: 0.65rem; background: var(--bg); border-radius: var(--radius-md); }
+.top-spins__rank { width: 1.5rem; color: var(--green); font-weight: 700; text-align: center; }
+.top-spins__item img { flex: 0 0 3rem; width: 3rem; height: 3rem; object-fit: cover; border-radius: 0.4rem; background: rgb(0 0 0 / 0.06); }
+.top-spins__record { display: grid; flex: 1; min-width: 0; }
+.top-spins__record strong, .top-spins__record span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top-spins__record span { color: var(--ink-soft); font-size: 0.875rem; }
+.top-spins__count { flex: 0 0 auto; color: var(--green); font-size: 0.875rem; font-weight: 600; }
+@media (max-width: 50rem) { .spins-page { grid-template-columns: 1fr; } }
+@media (max-width: 30rem) { .spins-section { padding: 1rem; } .spin-picker__controls { align-items: stretch; flex-direction: column; } .spin-picker__controls .btn { align-self: flex-start; } }
 @media (max-width: 40rem) { .release { grid-template-columns: 1fr; } }
 @media (max-width: 30rem) { .add-to-lists { grid-template-columns: 1fr; } }
 

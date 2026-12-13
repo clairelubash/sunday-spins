@@ -2,7 +2,7 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 
-from app.api import collection, discogs, wishlist
+from app.api import collection, discogs, spins, wishlist
 from app.database import initialize_database
 
 
@@ -26,6 +26,7 @@ app = FastAPI(
 app.include_router(discogs.router)
 app.include_router(collection.router)
 app.include_router(wishlist.router) 
+app.include_router(spins.router)
 
 
 @app.get("/")

@@ -68,5 +68,8 @@ Open the UI at http://localhost:5173.
 | `POST /wishlist/`                    | Add a release to the wishlist      |
 | `DELETE /wishlist/{item_id}`          | Remove an item from the wishlist   |
 | `POST /wishlist/{item_id}/move-to-collection` | Move a wishlist item to the collection |
+| `GET /spins/today?spin_date={date}` | Retrieve the selected spin for a date |
+| `POST /spins/` | Add a collection record to a day's spins |
+| `GET /spins/top?limit={count}` | Retrieve the most-spun records |
 
 
